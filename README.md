@@ -17,7 +17,7 @@ Neste período, o foco é controlar as operações básicas da empresa utilizand
 
 No decorrer dessa década ainda terá a entrada de funcionários e relatórios para a gestão.
 
-- [ ] Aplicativo Console ```Release 1.0```
+- [x] Aplicativo Console ```Release 1.0```
 
 #### 💾 Anos 90 — Expansão da MIKESTR
 
