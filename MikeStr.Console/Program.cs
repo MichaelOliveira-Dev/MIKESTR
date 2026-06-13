@@ -136,122 +136,101 @@ while (running)
                 }
                 else
                 {
-                    index = 1;
-                    foreach(Customer customer in customers)
+                    Sale sale = new Sale(customers[customerIndex-1]);
+                    bool moreProducts = true;
+                    do
                     {
-                        if (index == customerIndex)
+                        Console.WriteLine("-- Selecione o produto --");
+                        index = 1;
+                        foreach(Product product in products)
                         {
-                            Sale sale = new Sale(customer);
-                            bool moreProducts = true;
-                            do
-                            {
-                                Console.WriteLine("-- Selecione o produto --");
-                                index = 1;
-                                foreach(Product product in products)
-                                {
-                                    Console.WriteLine($"{index} | Nome: {product.Name} | Preço: {product.Price} | Estoque disponível: {product.Stock}");
-                                    index++;                                
-                                }
-                                
-                                selectedOption = Console.ReadLine();
-                                if (!int.TryParse(selectedOption, out int productIndex))
-                                {
-                                    Console.WriteLine("Você não digitou um número.");
-                                    isValid = false;
-                                } else if (productIndex <= 0 || productIndex > products.Count())
-                                {
-                                    Console.WriteLine("Você não digitou um número válido.");
-                                    isValid = false;                    
-                                }
-                                else
-                                {
-                                    Console.Write("Quantidade: ");
-                                    var quantityInput = Console.ReadLine();
-                                    if (!int.TryParse(quantityInput, out int quantity))
-                                    {
-                                        Console.WriteLine("Você não digitou um número.");
-                                        isValid = false;
-                                    } else if (quantity < 0)
-                                    {
-                                        Console.WriteLine("Você não digitou um número válido.");
-                                        isValid = false;                    
-                                    } else
-                                    {
-                                        index = 1;
-                                        foreach(Product product in products)
-                                        {
-                                            if(productIndex == index)
-                                            {
-                                                bool addItem = true;
-                                                foreach(SaleItem item in sale.Items)
-                                                {
-                                                    if(product == item.Product)
-                                                    {
-                                                        item.IncreaseQuantity(quantity);
-                                                        addItem = false;
-                                                    }
-                                                }
-
-                                                if(addItem)
-                                                    sale.AddItem(new SaleItem(product, quantity));
-
-                                                         
-                                                isValid = true;
-                                            }
-                                            index++;
-                                        }
-                                    }
-
-                                }
-                                do
-                                {
-                                    Console.WriteLine("Você quer adicionar mais algum produto?");
-                                    Console.WriteLine("1 - Sim");                                
-                                    Console.WriteLine("2 - Não");
-                                    selectedOption = Console.ReadLine();
-                                    switch(selectedOption)
-                                    {
-                                        case "1":
-                                            moreProducts = true;
-                                            break;
-                                        case "2":
-                                            moreProducts = false;
-                                            break;
-                                        default:
-                                            Console.WriteLine("Opção inválida");
-                                            isValid = false;
-                                            break;
-                                    }
-                                    
-                                } while (!isValid);
-                                                    
-                            }while(moreProducts);
-                            try
-                            {
-                                sale.Finalize();
-                                sales.Add(sale);
-                                Console.WriteLine("A compra foi bem sucedida!");
-                                isValid = true;                            
-                            } catch(Exception ex)
-                            {
-                                Console.WriteLine("Algo deu errado:");
-                                Console.WriteLine(ex.Message);
-                                sale.Cancel();
-                                sales.Add(sale);
-                                Console.WriteLine("A compra foi cancelada!");
-                                Console.WriteLine("-----------------------");
-                                Console.WriteLine("Aperte ENTER para voltar ao menu.");
-                                Console.ReadLine(); 
-
-                                isValid = true;                               
-                            }
-                            break;
-                        } else
-                        {  
-                            index++;
+                            Console.WriteLine($"{index} | Nome: {product.Name} | Preço: {product.Price} | Estoque disponível: {product.Stock}");
+                            index++;                                
                         }
-                    }
+                                
+                        selectedOption = Console.ReadLine();
+                        if (!int.TryParse(selectedOption, out int productIndex))
+                        {
+                            Console.WriteLine("Você não digitou um número.");
+                            isValid = false;
+                        } else if (productIndex <= 0 || productIndex > products.Count())
+                        {
+                            Console.WriteLine("Você não digitou um número válido.");
+                            isValid = false;                    
+                        }
+                        else
+                        {
+                            Console.Write("Quantidade: ");
+                            var quantityInput = Console.ReadLine();
+                            if (!int.TryParse(quantityInput, out int quantity))
+                            {
+                                Console.WriteLine("Você não digitou um número.");
+                                isValid = false;
+                            } else if (quantity < 0)
+                            {
+                                Console.WriteLine("Você não digitou um número válido.");
+                                isValid = false;                    
+                            } else
+                            {
+                                bool addItem = true;
+                                foreach(SaleItem item in sale.Items)
+                                {
+                                    if(products[productIndex-1] == item.Product)
+                                    {
+                                        item.IncreaseQuantity(quantity);
+                                        addItem = false;
+                                    }
+                                }
 
+                                if(addItem)
+                                    sale.AddItem(new SaleItem(products[productIndex-1], quantity));
+             
+                                isValid = true;
+                            }
+                        }
+
+                        do
+                        {
+                            Console.WriteLine("Você quer adicionar mais algum produto?");
+                            Console.WriteLine("1 - Sim");                                
+                            Console.WriteLine("2 - Não");
+                            selectedOption = Console.ReadLine();
+                            switch(selectedOption)
+                            {
+                                case "1":
+                                    moreProducts = true;
+                                    break;
+                                case "2":
+                                    moreProducts = false;
+                                    break;
+                                default:
+                                    Console.WriteLine("Opção inválida");
+                                    isValid = false;
+                                    break;
+                            }
+                                    
+                        } while (!isValid);
+                                                    
+                    }while(moreProducts);
+                    try
+                    {
+                        sale.Finalize();
+                        sales.Add(sale);
+                        Console.WriteLine("A compra foi bem sucedida!");
+                        isValid = true;                            
+                    } catch(Exception ex)
+                    {
+                        Console.WriteLine("Algo deu errado:");
+                        Console.WriteLine(ex.Message);
+                        sale.Cancel();
+                        sales.Add(sale);
+                        Console.WriteLine("A compra foi cancelada!");
+                        Console.WriteLine("-----------------------");
+                        Console.WriteLine("Aperte ENTER para voltar ao menu.");
+                        Console.ReadLine(); 
+
+                        isValid = true;                               
+                    }
                 }
                 
             } while (!isValid);
