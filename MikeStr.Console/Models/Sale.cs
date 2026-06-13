@@ -58,9 +58,12 @@ namespace MikeStr.Console.Models
             foreach(SaleItem item in Items)
             {
                 if(item.Status == SaleItemStatus.Active)
+                {
                     if(item.Quantity > item.Product.Stock)
-                     throw new Exception($"Estoque insulficiente para o item: {item.Product.Name}.");    
-                
+                        throw new Exception($"Estoque insulficiente para o item: {item.Product.Name}.");
+
+                    item.Product.RemoveStock(item.Quantity);
+                }
             }
 
             Status = SaleStatus.Finalized;
